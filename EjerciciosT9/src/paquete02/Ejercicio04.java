@@ -15,13 +15,34 @@ public class Ejercicio04 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        
+
         double[] promedios = {10, 10, 9.1, 7, 6.1, 4, 8};
-        String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan", 
+        String[] estudiantes = {"Kimberly Gonzalez", "Mark Hogan",
             "Teresa Martinez", "Julia Johnson", "Mark Cook", "Jennifer Manning",
             "Juan Vasquez"};
         String[] promediosCualitativos = new String[7];
-        
-    }
+        String cadenaFinal = "";
 
+        for (int i = 0; i < promedios.length; i++) {
+
+            if (promedios[i] >= 0 && promedios[i] < 6) {
+                promediosCualitativos[i] = "Regular";
+            } else {
+                if (promedios[i] >= 6 && promedios[i] < 9) {
+                    promediosCualitativos[i] = "Bueno";
+                } else {
+                    if (promedios[i] >= 9 && promedios[i] <= 10) {
+                        promediosCualitativos[i] = "Sobresaliente";
+                    }
+
+                }
+               
+
+            }
+            cadenaFinal = String.format("%s%s promedio: %.2f Promedio "
+                    + "cualitativo: %s\n", cadenaFinal, estudiantes[i],
+                    promedios[i], promediosCualitativos[i]);
+        }
+        System.out.println(cadenaFinal);
+    }
 }

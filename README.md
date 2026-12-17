@@ -1,4 +1,6 @@
 # Taller 9 (Laboratorio)
+
+## Nombres de los integrantes: Cristian Abad, Renato Villavicencio
 ## Construcción de programas usando arreglos unidimensionales
 
 Revisar los ejercicios propuestos en el proyecto de Netbeans denominado: **EjerciciosT9**
