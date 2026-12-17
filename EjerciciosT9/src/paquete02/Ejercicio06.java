@@ -23,23 +23,51 @@ public class Ejercicio06 {
 
         String[] tiposCafe = {"Café tradicional", "Café francés", "Café alemán"};
         double[] precios = {1.5, 2.1, 2.3};
-        boolean salir = true;
-        double cafeTrad = 0;
-        double cafeFran = 0;
-        double cafeAle = 0;
+        boolean bandera = true;
+        int opcion;
+        int tazas;
+        double subtotal;
         double suma = 0;
+        String cadenaAcumuladora = "El usuario ha comprado:\n\n";
+        String salida;
+
         do {
             System.out.println("Selecciona un producto del menú:\n"
-                    + "1 - cafe tradicional: $1.5\n"
-                    + "2 - cafe francés: $2.1\n"
-                    + "3 - cafe alemán: $2.3\n");
-            int 
-            
-            
-            
-            suma = cafeTrad + cafeFran + cafeAle;
-        } while (salir = true);
+                    + "1 - " + tiposCafe[0] + ": $" + precios[0] + "\n"
+                    + "2 - " + tiposCafe[1] + ": $" + precios[1] + "\n"
+                    + "3 - " + tiposCafe[2] + ": $" + precios[2]);
+            opcion = entrada.nextInt();
 
+            if (opcion >= 1 && opcion <= 3) {
+                // Restamos 1 porque los índices del arreglo van de 0 a 2
+                int indice = opcion - 1;
+
+                System.out.println("Ingrese el número de tazas de " + tiposCafe[indice] + ":");
+                tazas = entrada.nextInt();
+
+                subtotal = tazas * precios[indice];
+                suma = suma + subtotal;
+
+                cadenaAcumuladora = String.format("%s  %s (%d t), valor a cancelar $%.2f\n",
+                        cadenaAcumuladora, tiposCafe[indice], tazas, subtotal);
+            } else {
+                System.out.println("Opción no válida. Intente nuevamente.");
+            }
+
+            entrada.nextLine(); // Limpieza del buffer
+            System.out.println("¿Desea realizar otro pedido? (Escriba 'n' para salir, o cualquier otra tecla para continuar):");
+            salida = entrada.nextLine();
+
+            if (salida.equalsIgnoreCase("n")) {
+                bandera = false;
+            }
+
+        } while (bandera);
+
+        cadenaAcumuladora = String.format("%s\nTotal a pagar: $%.2f\n",
+                cadenaAcumuladora, suma);
+
+        System.out.println("\n" + cadenaAcumuladora);
     }
 
 }
