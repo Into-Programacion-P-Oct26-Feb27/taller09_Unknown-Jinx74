@@ -4,10 +4,38 @@
  */
 package paquete01;
 
+import java.util.Scanner;
+import java.util.Locale;
+
 /**
  *
  * @author reroes
  */
 public class Ejercicio {
-    
+
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        entrada.useLocale(Locale.US);
+
+        int repetir;
+        String modelo;
+        char inicial;
+        System.out.println("Ingrese la cantidad de marcas");
+        repetir = entrada.nextInt();
+        entrada.nextLine();
+        String[] vehiculos = new String[repetir];
+
+        for (int i = 0; i < vehiculos.length; i++) {
+            System.out.println("Ingrese la marca");
+            modelo = entrada.nextLine();
+            inicial = modelo.charAt(0);
+            String inicial2 = String.valueOf(inicial); // paso el char a String
+            if (!inicial2.equals("A") && !inicial2.equals("C") && !inicial2.equals("T")) {
+                vehiculos[i] = modelo;
+            }else {
+                System.out.println("Marca no permitida");
+                i--;
+            }
+        }
+    }
 }
