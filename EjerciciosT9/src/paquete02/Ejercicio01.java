@@ -27,19 +27,19 @@ public class Ejercicio01 {
         for (int i = 0; i < respuestas.length; i++) { 
             respuesta = respuestas[i]; 
                     
-            if ((respuesta >= 1) || (respuesta <=5)){
+            if ((respuesta >= 1) && (respuesta <=5)){
                 valoresRangos[0] = valoresRangos[0] + 1;
                 
             }else{
                     
-                if ((respuesta >= 6) || (respuesta <=10)){
+                if ((respuesta >= 6) && (respuesta <=10)){
                     valoresRangos[1] = valoresRangos[1] + 1;
                 }else{
                             
-                    if ((respuesta >= 11) || (respuesta <=15)){
+                    if ((respuesta >= 11) && (respuesta <=15)){
                         valoresRangos[2] = valoresRangos[2] + 1; //3+1 
                     }else{
-                        if ((respuesta >= 16) || (respuesta <=20)){
+                        if ((respuesta >= 16) && (respuesta <=20)){
                             valoresRangos[3] = valoresRangos[3] + 1;//1+1
                         }
                     
@@ -54,7 +54,13 @@ public class Ejercicio01 {
             System.out.printf("Rango %s - valor %d\n", rangos[i],
                     valoresRangos[i]);
         }
-        
+        /*
+        El problema con el codigo es que al pedir la condicion para el primer
+        rango (1-5) que tomaba todos los valores mayores desde 1 hasta infinito,
+        por lo tanto todos los valores cumplian el primer condicional y dejaban
+        los demás vacios, cambiamos el OR por AND en cada condición y ahora cada
+        rango se guarda de manera correcta
+        */
     }
     
 }

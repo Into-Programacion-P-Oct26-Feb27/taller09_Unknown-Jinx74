@@ -20,6 +20,7 @@ public class Ejercicio {
         int repetir;
         String modelo;
         char inicial;
+        String cadenaFinal = "";
         System.out.println("Ingrese la cantidad de marcas");
         repetir = entrada.nextInt();
         entrada.nextLine();
@@ -30,12 +31,16 @@ public class Ejercicio {
             modelo = entrada.nextLine();
             inicial = modelo.charAt(0);
             String inicial2 = String.valueOf(inicial); // paso el char a String
-            if (!inicial2.equals("A") && !inicial2.equals("C") && !inicial2.equals("T")) {
+            if (!inicial2.equals("A") && !inicial2.equals("C") && !inicial2.equals("T")
+                    && !inicial2.equals("a") && !inicial2.equals("c") && !inicial2.equals("t")) {
                 vehiculos[i] = modelo;
-            }else {
+                cadenaFinal = String.format("%sModelo del vehiculo %d: %s\n", 
+                        cadenaFinal, i+1, modelo);
+            } else {
                 System.out.println("Marca no permitida");
                 i--;
             }
         }
+        System.out.println(cadenaFinal);
     }
 }
